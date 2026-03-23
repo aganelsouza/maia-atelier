@@ -1,65 +1,87 @@
-import Image from "next/image";
+// app/page.tsx
+import ProductCard from '../components/ProductCard';
+import Link from 'next/link';
+
+// Dados mock para simular os produtos do seu catálogo
+// ATENÇÃO: Substitua os caminhos das imagens pelos nomes dos seus arquivos na pasta public/img
+const mockProducts = [
+  {
+    id: 'bolsa-verao-001',
+    name: 'Bolsa de Crochê Verão',
+    description: 'Uma linda bolsa de crochê feita à mão, perfeita para o verão. Cores vibrantes e design moderno, ideal para passeios e praia.',
+    imageUrl: '/img/bolsa-verao.jpg', // Certifique-se que este arquivo existe em public/img
+    price: 180.00, // Descomente quando for para e-commerce
+    // linkToStore: 'https://elo7.com.br/maiaatelier/bolsa-verao', // Descomente para linkar a loja externa
+  },
+  {
+    id: 'clutch-noite-002',
+    name: 'Clutch Elegante Noite',
+    description: 'Clutch sofisticada em crochê com detalhes em fio dourado, ideal para eventos noturnos e ocasiões especiais.',
+    imageUrl: '/img/clutch-noite.jpg', // Certifique-se que este arquivo existe em public/img
+    // price: 120.00,
+  },
+  {
+    id: 'sacola-praia-003',
+    name: 'Sacola de Praia Artesanal',
+    description: 'Espaçosa sacola de praia em crochê, com forro interno e alças resistentes. Estilo e praticidade para seus dias de sol.',
+    imageUrl: '/img/sacola-praia.jpg', // Certifique-se que este arquivo existe em public/img
+    // price: 220.00,
+  },
+  {
+    id: 'bolsa-dia-a-dia-004',
+    name: 'Bolsa de Ombro Casual',
+    description: 'Bolsa de crochê versátil para o dia a dia, com design confortável e espaço para seus itens essenciais. Disponível em diversas cores.',
+    imageUrl: '/img/bolsa-dia-a-dia.jpg', // Exemplo, crie esta imagem
+    // price: 150.00,
+  },
+  {
+    id: 'mini-bag-005',
+    name: 'Mini Bag Charmosa',
+    description: 'Pequena e charmosa, esta mini bag de crochê é perfeita para carregar o básico com muito estilo. Ideal para um look descontraído.',
+    imageUrl: '/img/mini-bag.jpg', // Exemplo, crie esta imagem
+    // price: 90.00,
+  },
+  // Adicione mais produtos conforme necessário, com seus respectivos IDs e caminhos de imagem
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="container mx-auto p-4 md:p-8">
+      <h1 className="text-4xl md:text-5xl font-extrabold text-center my-8 md:my-12 text-gray-900">
+        Descubra a Arte em Crochê do Maia Atelier
+      </h1>
+      <p className="text-lg text-center text-gray-700 max-w-3xl mx-auto mb-10">
+        Cada peça é única, feita à mão com paixão e dedicação, combinando a tradição artesanal com as tendências mais modernas.
+      </p>
+
+      <section className="mb-12">
+        <h2 className="text-3xl font-bold text-center mb-8 text-gray-800">Nosso Catálogo</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
+          {mockProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
+
+      <section className="my-16 text-center bg-pink-50 p-8 rounded-lg shadow-inner">
+        <h2 className="text-3xl font-semibold text-gray-800 mb-4">A História por Trás de Cada Ponto</h2>
+        <p className="text-lg text-gray-700 max-w-2xl mx-auto mb-6">
+          No Maia Atelier, acreditamos que a beleza está nos detalhes e na alma de cada criação. Conheça a artesã e a filosofia que transformam fios em sonhos.
+        </p>
+        <Link href="/about" className="inline-block bg-pink-600 text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-pink-700 transition-colors duration-300 shadow-md">
+          Conheça Nossa História
+        </Link>
+      </section>
+
+      <section className="my-16 text-center">
+        <h2 className="text-3xl font-semibold text-gray-800 mb-4">Fale Conosco</h2>
+        <p className="text-lg text-gray-700 max-w-2xl mx-auto mb-6">
+          Tem alguma dúvida, sugestão ou gostaria de uma peça personalizada? Estamos aqui para te atender!
+        </p>
+        <Link href="/contact" className="inline-block bg-indigo-600 text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-indigo-700 transition-colors duration-300 shadow-md">
+          Entre em Contato
+        </Link>
+      </section>
     </div>
   );
 }
